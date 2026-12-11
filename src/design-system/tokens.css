@@ -1,0 +1,262 @@
+/* AskoDev design tokens — the single source of truth for every AskoDev app.
+ *
+ * Identity (approved in HireGenius): obsidian background, indigo primary, cyber-lime accent,
+ * Urbanist for text and display, Orbitron for the logo only.
+ * Dark is the brand default. Light is opt-in: <html data-theme="light"> (or class="light").
+ * Names follow shadcn/ui so existing components work unchanged.
+ * Colors are OKLCH. Contrast is checked by `python3 design-system/check_contrast.py`.
+ */
+
+@font-face {
+  font-family: "Urbanist";
+  src: url("./fonts/urbanist-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Orbitron";
+  src: url("./fonts/orbitron-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ── Type ─────────────────────────────────────────────── */
+  --font-sans: "Urbanist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Urbanist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-logo: "Orbitron", "Urbanist", ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Size / line-height pairs. Body copy is 16px; never below 12px. */
+  --text-xs: 0.75rem;    --leading-xs: 1rem;
+  --text-sm: 0.875rem;   --leading-sm: 1.25rem;
+  --text-base: 1rem;     --leading-base: 1.5rem;
+  --text-lg: 1.125rem;   --leading-lg: 1.75rem;
+  --text-xl: 1.25rem;    --leading-xl: 1.75rem;
+  --text-2xl: 1.5rem;    --leading-2xl: 2rem;
+  --text-3xl: 1.875rem;  --leading-3xl: 2.25rem;
+  --text-4xl: 2.25rem;   --leading-4xl: 2.5rem;
+  --text-5xl: 3rem;      --leading-5xl: 1.05;
+  --tracking-display: -0.02em;
+  --tracking-tight: -0.01em;
+  --tracking-label: 0.14em; /* uppercase eyebrows and badges */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ── Space (4px grid) ─────────────────────────────────── */
+  --spacing: 0.25rem; /* Tailwind 4 base unit: p-4 = 16px */
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+  --space-12: 3rem; --space-16: 4rem; --space-24: 6rem;
+  --gutter: 1rem;          /* page side padding on phones */
+  --content-max: 72rem;    /* 1152px reading/app width */
+
+  /* ── Size ─────────────────────────────────────────────── */
+  --control-h: 2.75rem;    /* 44px on phones; 40px from md (below) */
+  --control-h-sm: 2.5rem;  /* 40px: the smallest tap target allowed */
+  --control-h-lg: 3rem;
+  --header-h: 3.5rem;
+  --sidebar-w: 16.5rem;
+  --sidebar-w-collapsed: 4rem;
+
+  /* ── Radius ───────────────────────────────────────────── */
+  --radius: 0.875rem;
+  --radius-xs: 0.375rem;
+  --radius-sm: calc(var(--radius) - 0.375rem); /* 8px: badges, chips */
+  --radius-md: calc(var(--radius) - 0.25rem);  /* 10px: inputs, buttons */
+  --radius-lg: var(--radius);                  /* 14px: cards */
+  --radius-xl: calc(var(--radius) + 0.25rem);  /* 18px: dialogs, sheets */
+  --radius-2xl: calc(var(--radius) + 0.625rem);
+  --radius-full: 9999px;
+
+  /* ── Motion ───────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);   /* enter */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);        /* exit */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 120ms;  /* hover, press */
+  --duration-base: 200ms;  /* toggles, popovers */
+  --duration-slow: 320ms;  /* dialogs, sheets, toasts */
+
+  /* ── Layers ───────────────────────────────────────────── */
+  /* Toasts stay above dialogs; while one is open they move out of its way (see the Toaster CSS). */
+  --z-sticky: 20; --z-header: 30; --z-overlay: 40; --z-modal: 50; --z-toast: 60; --z-tooltip: 70;
+
+  /* ── Safe area (notch, home bar) ──────────────────────── */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+@media (min-width: 768px) {
+  :root { --control-h: 2.5rem; --gutter: 1.5rem; }
+}
+
+/* ── Dark: the brand default ────────────────────────────── */
+:root,
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Obsidian, with three elevation steps */
+  --background: oklch(0.145 0.006 275);
+  --foreground: oklch(0.965 0.008 275);
+  --surface-1: oklch(0.18 0.009 275);
+  --surface-2: oklch(0.215 0.011 275);
+  --surface-3: oklch(0.255 0.013 275);
+
+  --card: var(--surface-1);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface-2);
+  --popover-foreground: var(--foreground);
+
+  /* Indigo #6366f1, as approved in HireGenius (white label 5.2:1). */
+  --primary: oklch(0.54 0.19 277);
+  --primary-hover: oklch(0.565 0.2 277);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-text: oklch(0.79 0.12 277); /* indigo text and icons on dark surfaces */
+
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface-2);
+  --muted-foreground: oklch(0.72 0.018 275);
+  --subtle-foreground: oklch(0.6 0.016 275); /* large text, icons and placeholders only */
+  --accent: oklch(0.26 0.045 277);
+  --accent-foreground: var(--foreground);
+
+  /* Cyber lime: the one "go" color. Use sparingly: success moments, the hero metric. */
+  --lime: oklch(0.93 0.15 122);
+  --lime-foreground: oklch(0.18 0.02 270);
+  --lime-text: oklch(0.9 0.15 122);
+
+  --destructive: oklch(0.56 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --destructive-text: oklch(0.76 0.14 25);
+  --success: oklch(0.6 0.14 155);
+  --success-text: oklch(0.8 0.14 155);
+  --warning: oklch(0.8 0.15 80);
+  --warning-text: oklch(0.84 0.14 80);
+  --info: oklch(0.62 0.12 235);
+  --info-text: oklch(0.8 0.1 235);
+
+  --border: oklch(0.27 0.012 275);
+  --border-strong: oklch(0.36 0.016 275);
+  --input: oklch(0.34 0.016 275);
+  --ring: oklch(0.66 0.18 277);
+
+  /* Chart palette: validated with the dataviz skill's validator (L band, chroma, CVD) on surface-1. */
+  --chart-1: oklch(0.64 0.19 277);
+  --chart-2: oklch(0.66 0.16 135);
+  --chart-3: oklch(0.62 0.12 215);
+  --chart-4: oklch(0.66 0.15 55);
+  --chart-5: oklch(0.6 0.2 340);
+
+  --sidebar: oklch(0.125 0.006 275);
+  --sidebar-foreground: oklch(0.9 0.01 275);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.2 0.012 275);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: oklch(0.22 0.01 275);
+  --sidebar-ring: var(--ring);
+
+  --overlay: oklch(0.08 0.005 275 / 0.72);
+
+  /* Shadows: on dark, depth comes from a hairline highlight plus a deep soft shadow. */
+  --shadow-xs: 0 1px 0 0 oklch(1 0 0 / 0.04) inset, 0 1px 2px oklch(0 0 0 / 0.4);
+  --shadow-sm: 0 1px 0 0 oklch(1 0 0 / 0.05) inset, 0 2px 6px -1px oklch(0 0 0 / 0.45);
+  --shadow-md: 0 1px 0 0 oklch(1 0 0 / 0.06) inset, 0 8px 24px -8px oklch(0 0 0 / 0.6);
+  --shadow-lg: 0 1px 0 0 oklch(1 0 0 / 0.07) inset, 0 18px 48px -12px oklch(0 0 0 / 0.7);
+  --shadow-xl: 0 1px 0 0 oklch(1 0 0 / 0.08) inset, 0 32px 80px -16px oklch(0 0 0 / 0.75);
+  --glow-primary: 0 0 0 1px oklch(0.54 0.19 277 / 0.45), 0 10px 40px -10px oklch(0.54 0.19 277 / 0.6);
+  --glow-lime: 0 0 24px -6px oklch(0.93 0.15 122 / 0.55);
+
+  --backdrop: radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.54 0.19 277 / 0.18), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, oklch(0.93 0.15 122 / 0.07), transparent 60%),
+    var(--background);
+}
+
+/* ── Light: opt-in ──────────────────────────────────────── */
+.light,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --background: oklch(0.985 0.003 275);
+  --foreground: oklch(0.2 0.02 275);
+  --surface-1: oklch(1 0 0);
+  --surface-2: oklch(0.965 0.005 275);
+  --surface-3: oklch(0.93 0.008 275);
+
+  --card: var(--surface-1);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface-1);
+  --popover-foreground: var(--foreground);
+
+  --primary: oklch(0.54 0.19 277);
+  --primary-hover: oklch(0.49 0.19 277);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-text: oklch(0.47 0.2 277);
+
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface-2);
+  --muted-foreground: oklch(0.49 0.02 275);
+  --subtle-foreground: oklch(0.6 0.016 275);
+  --accent: oklch(0.95 0.025 277);
+  --accent-foreground: oklch(0.3 0.08 277);
+
+  --lime: oklch(0.9 0.17 122);
+  --lime-foreground: oklch(0.2 0.03 130);
+  --lime-text: oklch(0.47 0.12 130);
+
+  --destructive: oklch(0.55 0.21 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --destructive-text: oklch(0.5 0.2 25);
+  --success: oklch(0.55 0.14 155);
+  --success-text: oklch(0.46 0.12 155);
+  --warning: oklch(0.8 0.15 80);
+  --warning-text: oklch(0.5 0.12 65);
+  --info: oklch(0.55 0.13 235);
+  --info-text: oklch(0.47 0.12 235);
+
+  --border: oklch(0.91 0.008 275);
+  --border-strong: oklch(0.84 0.012 275);
+  --input: oklch(0.82 0.012 275);
+  --ring: oklch(0.54 0.19 277);
+
+  --chart-1: oklch(0.54 0.19 277);
+  --chart-2: oklch(0.62 0.16 130);
+  --chart-3: oklch(0.55 0.13 220);
+  --chart-4: oklch(0.66 0.16 55);
+  --chart-5: oklch(0.56 0.2 340);
+
+  --sidebar: oklch(0.97 0.004 275);
+  --sidebar-foreground: oklch(0.3 0.02 275);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.93 0.012 277);
+  --sidebar-accent-foreground: oklch(0.2 0.02 275);
+  --sidebar-border: oklch(0.91 0.008 275);
+  --sidebar-ring: var(--ring);
+
+  --overlay: oklch(0.2 0.02 275 / 0.4);
+
+  --shadow-xs: 0 1px 2px oklch(0.2 0.02 275 / 0.06);
+  --shadow-sm: 0 1px 3px oklch(0.2 0.02 275 / 0.08), 0 1px 2px oklch(0.2 0.02 275 / 0.04);
+  --shadow-md: 0 6px 16px -4px oklch(0.2 0.02 275 / 0.1), 0 2px 4px oklch(0.2 0.02 275 / 0.05);
+  --shadow-lg: 0 16px 40px -10px oklch(0.2 0.02 275 / 0.16);
+  --shadow-xl: 0 28px 72px -16px oklch(0.2 0.02 275 / 0.22);
+  --glow-primary: 0 0 0 1px oklch(0.54 0.19 277 / 0.3), 0 10px 30px -10px oklch(0.54 0.19 277 / 0.4);
+  --glow-lime: 0 0 20px -6px oklch(0.75 0.17 122 / 0.5);
+
+  --backdrop: radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.54 0.19 277 / 0.08), transparent 60%),
+    var(--background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
+}

@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "@fontsource-variable/onest/index.css";
+@import "./design-system/theme.css";
+
+/* Urbanist has no Cyrillic: this Russian-language app uses Onest, built for Cyrillic. */
+:root {
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Onest Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type="number"] { -moz-appearance: textfield; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@keyframes sheet-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@utility animate-sheet { animation: sheet-in var(--duration-slow, 320ms) var(--ease-out) both; }
+@utility animate-fade { animation: fade-in var(--duration-base, 200ms) var(--ease-out) both; }

@@ -1,0 +1,200 @@
+/* AskoDev theme for Tailwind CSS 4 + shadcn/ui.
+ *
+ * In the app's src/styles.css:
+ *   @import "tailwindcss";
+ *   @import "tw-animate-css";
+ *   @import "./design-system/theme.css";
+ *
+ * Gives: bg-background, bg-card, bg-surface-2, text-muted-foreground, text-primary-text,
+ * bg-lime, text-destructive-text, border-border, ring-ring, font-display, font-logo,
+ * rounded-lg, shadow-md, shadow-glow-primary, ease-out-expo, duration-base, h-control, …
+ */
+@import "./tokens.css";
+
+/* Dark is the default, so `dark:` means "not inside a light scope". */
+@custom-variant light (&:where(.light, .light *, [data-theme="light"], [data-theme="light"] *));
+@custom-variant dark (&:not(:where(.light, .light *, [data-theme="light"], [data-theme="light"] *)));
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-logo: var(--font-logo);
+  --font-mono: var(--font-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-lime: var(--lime);
+  --color-lime-foreground: var(--lime-foreground);
+  --color-lime-text: var(--lime-text);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-text: var(--destructive-text);
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-info: var(--info);
+  --color-info-text: var(--info-text);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --text-xs: var(--text-xs);       --text-xs--line-height: var(--leading-xs);
+  --text-sm: var(--text-sm);       --text-sm--line-height: var(--leading-sm);
+  --text-base: var(--text-base);   --text-base--line-height: var(--leading-base);
+  --text-lg: var(--text-lg);       --text-lg--line-height: var(--leading-lg);
+  --text-xl: var(--text-xl);       --text-xl--line-height: var(--leading-xl);
+  --text-2xl: var(--text-2xl);     --text-2xl--line-height: var(--leading-2xl);
+  --text-3xl: var(--text-3xl);     --text-3xl--line-height: var(--leading-3xl);
+  --text-4xl: var(--text-4xl);     --text-4xl--line-height: var(--leading-4xl);
+  --text-5xl: var(--text-5xl);     --text-5xl--line-height: var(--leading-5xl);
+  --tracking-display: var(--tracking-display);
+  --tracking-label: var(--tracking-label);
+
+  --spacing: var(--spacing);
+  --spacing-control: var(--control-h);        /* h-control */
+  --spacing-control-sm: var(--control-h-sm);  /* h-control-sm */
+  --spacing-control-lg: var(--control-h-lg);  /* h-control-lg */
+  --spacing-header: var(--header-h);          /* h-header */
+  --spacing-sidebar: var(--sidebar-w);        /* w-sidebar */
+  --spacing-gutter: var(--gutter);            /* px-gutter */
+  --container-content: var(--content-max);    /* max-w-content */
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-glow-primary: var(--glow-primary);
+  --shadow-glow-lime: var(--glow-lime);
+
+  --ease-out-expo: var(--ease-out);
+  --ease-in: var(--ease-in);
+  --ease-in-out: var(--ease-in-out);
+  --default-transition-duration: var(--duration-base);
+  --default-transition-timing-function: var(--ease-out);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--backdrop);
+    background-attachment: fixed;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+  h1 { letter-spacing: var(--tracking-display); }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 40%, transparent);
+  }
+  .tabular, td, [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+  /* 16px form text on phones: smaller makes iOS zoom the page on every tap into a field. */
+  @media (max-width: 767px) {
+    input, textarea, select { font-size: 16px !important; }
+  }
+  /* Host-injected badges (Lovable, Netlify) are not part of an AskoDev app. */
+  #lovable-badge, #nl-badge-frame, #nl-hud-frame { display: none !important; }
+}
+
+@utility font-logo {
+  font-family: var(--font-logo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility eyebrow {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+@utility pt-safe { padding-top: max(var(--safe-top), 0px); }
+@utility pb-safe { padding-bottom: max(var(--safe-bottom), 0px); }
+@utility px-safe {
+  padding-left: max(var(--safe-left), var(--gutter));
+  padding-right: max(var(--safe-right), var(--gutter));
+}
+@utility glass {
+  background: color-mix(in oklab, var(--background) 72%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+@utility shimmer {
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
+  background-size: 200% 100%;
+  animation: ds-shimmer 1.4s var(--ease-in-out) infinite;
+}
+@keyframes ds-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
