@@ -137,7 +137,7 @@ export function Model({ game }: { game: Game }) {
         </ul>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_360px] lg:items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
         <Card>
           <SectionTitle hint="Какие данные изменили поведение системы — по дням, новые сверху.">Журнал обучения</SectionTitle>
           {log.length === 0 ? (

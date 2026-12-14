@@ -76,7 +76,8 @@ export function Badge({ children, tone = 'default' }: { children: ReactNode; ton
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap',
+        // Wraps when its text is longer than the container (rounded-[10px] = a pill on one line, a soft box on two).
+        'inline-flex max-w-full items-center gap-1 rounded-[10px] px-2 py-0.5 text-left text-xs font-semibold break-words',
         tone === 'default' && 'bg-surface-3 text-muted-foreground',
         tone === 'primary' && 'bg-primary/15 text-primary-text',
         tone === 'lime' && 'bg-lime/15 text-lime-text',
